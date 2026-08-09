@@ -39,3 +39,6 @@ if status is-interactive
     source ~/.local.fish
   end
 end
+
+# Added by git-ai installer on Fri Jul 10 18:24:18 IST 2026
+fish_add_path -g "/home/rohan.guest/.git-ai/bin"

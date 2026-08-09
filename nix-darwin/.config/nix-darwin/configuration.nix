@@ -43,7 +43,6 @@ in {
       helix
       immich-cli
       jq
-      mise
       moreutils
       mosh
       (neovim.override {
@@ -67,10 +66,8 @@ in {
       rename
       ripgrep
       rsync
-      starship
       stow
       update-system
-      visidata
       watch
       yazi
       zoxide
@@ -111,9 +108,12 @@ in {
       set -U fish_greeting
       set -g fish_transient_prompt 1
 
-      ${pkgs.mise}/bin/mise activate fish | source
       ${pkgs.direnv}/bin/direnv hook fish | source
       ${pkgs.zoxide}/bin/zoxide init fish | source
+
+      if test -f "$(command -v mise)"
+        mise activate fish | source
+      end
 
       if test -f ~/.local.fish
         source ~/.local.fish
@@ -147,6 +147,7 @@ in {
       "gsed"
       "jrnl"
       "mactop"
+      "mise"
       { name = "syncthing"; start_service = true; }
       "terminal-notifier"
     ];

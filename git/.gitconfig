@@ -81,3 +81,6 @@
 
   # Search staged files using FZF and reset the selected ones.
   rs = "!git diff --name-only --cached | fzf -0 -m --preview 'git diff --color=always {-1}' | xargs -r git reset"
+[trace2]
+	eventTarget = af_unix:stream:/home/rohan.guest/.git-ai/internal/daemon/trace2.sock
+	eventNesting = 0
