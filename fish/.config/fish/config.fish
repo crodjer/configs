@@ -21,6 +21,31 @@ if status is-interactive
     alias tts='timew summary'
   end
 
+  function ud
+    if test (count $argv) -lt 2
+        echo "Usage: ud COMMAND LABEL [OPTIONS]" >&2
+        return 2
+    end
+
+    set command $argv[1]
+    set label $argv[2]
+    set device "/dev/disk/by-label/$label"
+
+    command udisksctl $command -b "$device" $argv[3..-1]
+  end
+  complete -c ud -f
+  complete -c ud -n '__fish_is_first_arg' \
+    -a 'mount unmount unlock lock info status loop-setup loop-delete'
+  complete -c ud \
+    -n '__fish_seen_subcommand_from mount unmount unlock lock info status loop-setup loop-delete' \
+    -a '(for p in /dev/disk/by-label/*
+      test -e "$p"; or continue
+      string escape -- (basename "$p")
+    end)'
+  complete -c ud -n '__fish_seen_subcommand_from mount' \
+    -s o -l options -r \
+    -a 'ro rw nosuid nodev noexec noatime relatime sync dirsync'
+
   if type -q direnv
     direnv hook fish | source
   end
