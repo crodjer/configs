@@ -7,6 +7,8 @@ if status is-interactive
   set -gx GO_PATH "$HOME/.local/share/go"
   set -gx NPM_CONFIG_IGNORE_SCRIPTS "true"
 
+  fish_add_path /var/lib/flatpak/exports/bin
+
   if type -q fdfind
     alias fd fdfind
   end
@@ -28,6 +30,8 @@ if status is-interactive
   if type -q mise
     mise activate fish | source
   end
+
+  alias bw="flatpak run --command=bw com.bitwarden.desktop"
 
   function clip
     base64 | tr -d '\n' | xargs -I{} printf '\033Ptmux;\033\033]52;c;{}\007\033\\'

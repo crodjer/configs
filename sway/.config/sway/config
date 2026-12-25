@@ -13,6 +13,7 @@ set $menu bemenu-run
 for_window [app_id="firefox" title="^Picture-in-Picture$"] floating enable, sticky enable
 for_window [app_id="^$" shell="^xdg_shell$"] floating enable, move position 10 px 10 px
 
+exec dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
 exec foot --server
 exec pipewire
 exec pipewire-pulse
@@ -43,7 +44,7 @@ exec swayidle -w \
 
 input type:keyboard {
     xkb_options caps:ctrl_modifier,altwin:ctrl_win
-    repeat_rate 75
+    repeat_rate 50
     repeat_delay 200
 }
 input "type:touchpad" {
@@ -81,6 +82,10 @@ input "type:pointer" {
     default_border pixel 1
     smart_borders on
     hide_edge_borders smart
+
+    # Take screenshots
+    bindsym $mod+Ctrl+p exec grim -g "$(slurp -d)" - | wl-copy
+    bindsym $mod+Ctrl+Shift+p exec swayshot.sh
 
     # Reload the configuration file
     bindsym $mod+Shift+c reload
