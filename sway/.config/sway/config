@@ -1,7 +1,7 @@
 ### Variables
-#
+
 # Logo key. Use Mod1 for Alt.
-set $mod Mod1
+set $mod Mod4
 
 set $left h
 set $down j
@@ -43,7 +43,7 @@ exec swayidle -w \
 # Read `man 5 sway-input` for more information about this section.
 
 input type:keyboard {
-    xkb_options caps:ctrl_modifier,altwin:ctrl_win
+    xkb_options caps:ctrl_modifier
     repeat_rate 50
     repeat_delay 200
 }
